@@ -1675,6 +1675,13 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 
 // Vite server in dev mode / Static in production
 async function startServer() {
+  // On Cloudflare Workers, static files are served by the assets binding.
+  const isWorker = globalThis.navigator?.userAgent === 'Cloudflare-Workers';
+  if (isWorker) {
+    app.listen(PORT);
+    return;
+  }
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

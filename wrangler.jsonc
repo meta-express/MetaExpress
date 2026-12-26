@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "meta-express",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": { "vite": "./worker/vite-stub.ts" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "VITE_SUPABASE_URL": "https://rowjiqlacjyqydzgthxs.supabase.co",
+    "VITE_SUPABASE_ANON_KEY": "sb_publishable_ZBOqMTyy0IyptxQ0Z4QzlA_sHfpXEEp",
+    "ZINIPAY_BASE_URL": "https://api.zinipay.com"
+  },
+  "observability": { "enabled": true }
+}
