@@ -11,6 +11,7 @@ import {
   handleListGateways 
 } from './server/services/paymentController.js';
 import { paymentGatewayManager } from './server/services/payment/gatewayManager.js';
+import { requireAdmin } from './server/services/adminAuth.js';
 import {
   getSubscriptionPlansServer,
   saveSubscriptionPlanServer,
@@ -125,6 +126,8 @@ app.get('/api/subscription-plans', async (req, res) => {
 });
 
 app.post('/api/subscription-plans', async (req, res) => {
+  const denied = await requireAdmin(req.headers.authorization);
+  if (denied) return res.status(denied.status).json({ success: false, error: denied.error });
   try {
     const plan = req.body;
     if (!plan || !plan.name) {
@@ -138,6 +141,8 @@ app.post('/api/subscription-plans', async (req, res) => {
 });
 
 app.post('/api/subscription-plans/reorder', async (req, res) => {
+  const denied = await requireAdmin(req.headers.authorization);
+  if (denied) return res.status(denied.status).json({ success: false, error: denied.error });
   try {
     const { plans } = req.body || {};
     if (!Array.isArray(plans)) {
@@ -151,6 +156,8 @@ app.post('/api/subscription-plans/reorder', async (req, res) => {
 });
 
 app.delete('/api/subscription-plans/:id', async (req, res) => {
+  const denied = await requireAdmin(req.headers.authorization);
+  if (denied) return res.status(denied.status).json({ success: false, error: denied.error });
   try {
     const planId = req.params.id;
     if (!planId) {
@@ -173,6 +180,8 @@ app.get('/api/subscription-regions', async (req, res) => {
 });
 
 app.post('/api/subscription-regions', async (req, res) => {
+  const denied = await requireAdmin(req.headers.authorization);
+  if (denied) return res.status(denied.status).json({ success: false, error: denied.error });
   try {
     const region = req.body;
     if (!region || !region.id || !region.name) {
