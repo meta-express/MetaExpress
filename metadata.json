@@ -1,0 +1,8 @@
+{
+  "name": "MetaExpress",
+  "description": "AI-powered stock image, vector, and video metadata generator with Gemini Vision API, platform-specific prompts, batch SEO optimization, and multi-format CSV/Excel export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
